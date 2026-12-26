@@ -1,4 +1,3 @@
-import React from "react";
 import { Route, Routes } from "react-router-dom";
 import "./App.css";
 import HomePage from "./pages/HomePage/HomePage";
@@ -12,7 +11,6 @@ import MyRecipesPage from "./pages/MyRecipesPage/MyRecipesPage";
 import RecipeFormPage from "./pages/RecipeFormPage/RecipeFormPage";
 import OneRecipePage from "./pages/OneRecipePage/OneRecipePage";
 import IsAuthenticated from "./components/Routing/IsAuthenticated";
-import SideBar from "./components/SideBar/SideBar";
 import RecipeSearchPage from "./pages/RecipeSearchPage/RecipeSearchPage";
 import LayoutWithSidebar from "./components/LayoutWithSidebar/LayoutWithSidebar";
 import RecipeGenerationPage from "./pages/RecipeGenerationPage/RecipeGenerationPage";
@@ -34,11 +32,11 @@ function App() {
             <Route path="/my-recipes" element={<MyRecipesPage />} />
             <Route
               path="/recipes/add"
-              element={<RecipeFormPage type="add" />}
+              element={<RecipeFormPage key="add" type="add" />}
             />
             <Route
               path="/recipes/update/:recipeId"
-              element={<RecipeFormPage type="update" />}
+              element={<RecipeFormPage key="update" type="update" />}
             />
             <Route path="/recipes/search" element={<RecipeSearchPage />} />
             <Route path="/recipes/:recipeId" element={<OneRecipePage />} />
@@ -48,6 +46,8 @@ function App() {
             />
           </Route>
         </Route>
+
+        <Route path="*" element={<p>This page does not exist.</p>} />
       </Routes>
     </>
   );

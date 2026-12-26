@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import myApi from "../../api/apiHandler";
 import "./AddMembers.css";
 
@@ -13,7 +13,9 @@ const AddMembers = ({ family, isAdmin, setFamily }) => {
   const handleSearch = async (e) => {
     e.preventDefault();
     try {
-      const response = await myApi.get(`/api/users?search=${search}`);
+      const response = await myApi.get("/api/users", {
+        params: { search },
+      });
       setSearchResults(response.data);
     } catch (error) {
       console.log("Error in search:", error);

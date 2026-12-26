@@ -1,12 +1,8 @@
-import React, { useState } from "react";
-import OpenAI from "openai";
+import { useState } from "react";
+import myApi from "../../api/apiHandler";
+import getErrorMessage from "../../api/getErrorMessage";
 import Slider from "../../components/Slider/Slider";
 import "./RecipeGenerationPage.css";
-
-const openai = new OpenAI({
-  apiKey: import.meta.env.VITE_OPENAIKEY,
-  dangerouslyAllowBrowser: true,
-});
 
 function RecipeGenerationPage() {
   const [healthyValue, setHealthyValue] = useState(7);
@@ -16,6 +12,7 @@ function RecipeGenerationPage() {
   const [spicyValue, setSpicyValue] = useState(0);
   const [vegetarianValue, setVegetarianValue] = useState(5);
   const [recipe, setRecipe] = useState(null);
+  const [error, setError] = useState(null);
   const [isLoading, setIsLoading] = useState(false);
 
   const handleHealthyChange = (e) => {
@@ -39,35 +36,22 @@ function RecipeGenerationPage() {
 
   async function handleRecipeGeneration() {
     setIsLoading(true);
+    setError(null);
     try {
-      const messageForAssistant = {
+      const response = await myApi.post("/api/recipes/generate", {
         healthy: healthyValue,
         traditional: traditionalValue,
         french: frenchValue,
         moroccan: moroccanValue,
         spicy: spicyValue,
         vegetarian: vegetarianValue,
-      };
-      const assistant = await openai.beta.assistants.retrieve(
-        "asst_99IpTFCLwFOe8DZ1SvxVoBHl"
-      );
-      const completion = await openai.chat.completions.create({
-        messages: [
-          {
-            role: "system",
-            content: assistant.instructions,
-          },
-          { role: "user", content: JSON.stringify(messageForAssistant) },
-        ],
-        model: "gpt-3.5-turbo-1106",
-        response_format: { type: "json_object" },
       });
-
-      const returnedRecipe = JSON.parse(completion.choices[0].message.content);
-      setRecipe(returnedRecipe);
-      setIsLoading(false);
+      setRecipe(response.data);
     } catch (error) {
-      console.error(error);
+      console.error("Failed to generate recipe", error);
+      setError(getErrorMessage(error));
+    } finally {
+      setIsLoading(false);
     }
   }
 
@@ -76,11 +60,11 @@ function RecipeGenerationPage() {
       <div className="recipe-gen-intro">
         <h2>Let our wonderful Mamette make the perfect recipe for you!</h2>
         <span className="mamette-emoji">👵🏼 </span>
-        <quote className="mamette-quote">
-          "Hi I'm Mamette. So tell me what do you fancy and I'll try and imagine
+        <q className="mamette-quote">
+          Hi I'm Mamette. So tell me what do you fancy and I'll try and imagine
           the tastiest recipe for you. Well I'm Franco-Moroccan so my recipes
-          will probably have a hint of both gastronomies".
-        </quote>
+          will probably have a hint of both gastronomies.
+        </q>
       </div>
       <div className="recipe-generation-wrapper">
         <div className="recipe-finetuning">
@@ -126,6 +110,7 @@ function RecipeGenerationPage() {
         </div>
         <div className="recipe-wrapper">
           {isLoading && <p>Cooking 🥘...</p>}
+          {error && <p className="form-error">{error}</p>}
           {recipe ? (
             <section className="recipe">
               <h3>{recipe.name}</h3>

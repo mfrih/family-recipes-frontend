@@ -43,3 +43,7 @@ button {
 button:hover {
   background-color: #ac6f4e; /* A darker brown color for hover state */
 }
+
+.form-error {
+  color: #b3261e;
+}

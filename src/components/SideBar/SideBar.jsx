@@ -1,10 +1,12 @@
-import React, { useContext, useState, useEffect } from "react";
-import { Outlet, Link } from "react-router-dom";
+import { useState, useEffect } from "react";
+import { Link, useLocation } from "react-router-dom";
 import "./SideBar.css";
 import myApi from "../../api/apiHandler";
 
 function SideBar() {
   const [families, setFamilies] = useState([]);
+
+  const { pathname } = useLocation();
 
   useEffect(() => {
     const fetchFamilies = async () => {
@@ -17,7 +19,8 @@ function SideBar() {
     };
 
     fetchFamilies();
-  }, []);
+    // refreshed on navigation so that a new family shows up right away
+  }, [pathname]);
 
   return (
     <div className="SideBar">
@@ -64,7 +67,7 @@ function SideBar() {
         <Link to={"/my-recipes"}>
           <h4>
             {" "}
-            <img src="/iconmonstr-cook-1-16.png" /> My Recipes, coming soon...
+            <img src="/iconmonstr-cook-1-16.png" /> My Recipes
           </h4>
         </Link>
       </aside>

@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import myApi from "../../api/apiHandler";
 import OneRecipeCard from "../../components/OneRecipeCard/OneRecipeCard";
 import "./RecipeSearchPage.css";
@@ -9,17 +9,16 @@ const RecipeSearch = () => {
 
   const handleSearch = async () => {
     try {
-      const response = await myApi.get(
-        `/api/recipes/?searchQuery=${searchQuery}`,
-        {}
-      );
+      const response = await myApi.get("/api/recipes", {
+        params: { searchQuery },
+      });
       setRecipes(response.data);
     } catch (error) {
       console.error("Error fetching recipes", error);
     }
   };
 
-  const handleKeyPress = (e) => {
+  const handleKeyDown = (e) => {
     if (e.key === "Enter") {
       handleSearch();
     }
@@ -38,7 +37,7 @@ const RecipeSearch = () => {
           placeholder="Search for recipes..."
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}
-          onKeyPress={handleKeyPress}
+          onKeyDown={handleKeyDown}
         />
         <button onClick={handleSearch}>Search</button>
       </div>

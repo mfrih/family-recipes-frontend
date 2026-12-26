@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import myApi from "../../api/apiHandler";
 import OneFamilyMember from "../OneFamilyMember/OneFamilyMember";
 import "./MembersList.css";
@@ -17,6 +17,7 @@ const MembersList = ({ family, isAdmin, setFamily }) => {
 
   useEffect(() => {
     fetchMembers();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [family]);
 
   const handleRemoveMember = async (removedUserId) => {
@@ -27,9 +28,8 @@ const MembersList = ({ family, isAdmin, setFamily }) => {
           removedUserId,
         }
       );
+      // updating the family refetches the members list
       setFamily(response.data);
-      // needs to refetch members to update the members list
-      fetchMembers();
     } catch (error) {
       console.error("Failed to remove family member:", error);
     }
@@ -46,7 +46,7 @@ const MembersList = ({ family, isAdmin, setFamily }) => {
           <OneFamilyMember
             key={member._id}
             member={member}
-            isAdmin={isAdmin}
+            canBeRemoved={isAdmin && member._id !== family.creatorId}
             handleRemoveMember={handleRemoveMember}
           />
         ))}

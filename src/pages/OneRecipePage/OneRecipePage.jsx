@@ -1,12 +1,14 @@
-import React, { useState, useEffect, useContext } from "react";
+import { useState, useEffect, useContext } from "react";
 import { AuthContext } from "../../context/auth.context";
 import { useParams, useNavigate, Link } from "react-router-dom";
 import myApi from "../../api/apiHandler";
+import getErrorMessage from "../../api/getErrorMessage";
 import "./OneRecipePage.css";
 
 function OneRecipePage() {
   const [recipe, setRecipe] = useState(null);
   const [familyNames, setFamilyNames] = useState([]);
+  const [error, setError] = useState(null);
   const { recipeId } = useParams();
   const { user } = useContext(AuthContext);
   const navigate = useNavigate();
@@ -19,24 +21,28 @@ function OneRecipePage() {
       fetchFamilyNames(response.data.familyId);
     } catch (error) {
       console.error("Failed to fetch recipe:", error);
+      setError(getErrorMessage(error));
     }
   };
 
   //fetch Family Names, since the recipe only has familyIds
   const fetchFamilyNames = async (familyIds) => {
-    try {
-      const promises = familyIds.map((familyId) =>
-        myApi.get(`/api/families/${familyId}`)
-      );
-      const families = await Promise.all(promises);
-      setFamilyNames(families.map((family) => family.data.name));
-    } catch (error) {
-      console.error("Failed to fetch families for family names:", error);
-    }
+    // families the user doesn't belong to can't be read: they are left out
+    const results = await Promise.allSettled(
+      familyIds.map((familyId) => myApi.get(`/api/families/${familyId}`))
+    );
+    setFamilyNames(
+      results
+        .filter((result) => result.status === "fulfilled")
+        .map((result) => result.value.data.name)
+    );
   };
 
   useEffect(() => {
+    setError(null);
+    setRecipe(null);
     fetchRecipe();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [recipeId]);
 
   const handleDelete = async () => {
@@ -59,6 +65,10 @@ function OneRecipePage() {
     );
   }
 
+  if (error) {
+    return <p className="form-error">{error}</p>;
+  }
+
   if (!recipe) {
     return <p>Loading...</p>;
   }
@@ -68,10 +78,10 @@ function OneRecipePage() {
       <div className="recipe-header">
         <h2>{recipe.name}</h2>
         <div className="recipe-buttons">
-          {user && user._id === recipe.creatorId._id && (
+          {user && user._id === recipe.creatorId?._id && (
             <button onClick={handleDelete}>Delete Recipe</button>
           )}
-          {user && user._id === recipe.creatorId._id && (
+          {user && user._id === recipe.creatorId?._id && (
             <Link to={`/recipes/update/${recipeId}`}>
               <button>Update Recipe</button>
             </Link>
@@ -96,7 +106,7 @@ function OneRecipePage() {
             ))}
           </ul>
         ) : (
-          <p>This recipe has not been shraed with any family, yet.</p>
+          <p>This recipe has not been shared with any family, yet.</p>
         )}
       </div>
     </div>

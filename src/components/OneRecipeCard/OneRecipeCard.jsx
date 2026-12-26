@@ -1,4 +1,3 @@
-import React from "react";
 import { Link } from "react-router-dom";
 import "./OneRecipeCard.css";
 
@@ -8,7 +7,7 @@ function OneRecipeCard({ recipe }) {
       <div>
         <h4>{recipe.name}</h4>
         <p>for {recipe.servings} people</p>
-        <p>By {recipe.creatorId.username}</p>
+        <p>By {recipe.creatorId?.username ?? "a former member"}</p>
       </div>
     </Link>
   );

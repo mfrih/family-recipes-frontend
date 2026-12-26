@@ -1,5 +1,6 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import myApi from "../../api/apiHandler";
+import getErrorMessage from "../../api/getErrorMessage";
 import { useNavigate } from "react-router-dom";
 import "./AddFamily.css";
 
@@ -9,6 +10,8 @@ const AddFamily = () => {
     avatar: "",
   });
 
+  const [error, setError] = useState(null);
+
   const navigate = useNavigate();
   const handleSubmit = async (event) => {
     event.preventDefault();
@@ -16,7 +19,8 @@ const AddFamily = () => {
       const response = await myApi.post("/api/families", formState);
       navigate(`/my-families/${response.data._id}`);
     } catch (error) {
-      console.log(error);
+      console.error("Error creating family", error);
+      setError(getErrorMessage(error));
     }
   };
 
@@ -37,6 +41,7 @@ const AddFamily = () => {
             value={formState.name}
             onChange={handleChange}
             id="name"
+            required
           />
         </div>
         <div>
@@ -50,6 +55,7 @@ const AddFamily = () => {
             id="avatar"
           />
         </div>
+        {error && <p className="form-error">{error}</p>}
         <button>Create family</button>
       </form>
     </div>

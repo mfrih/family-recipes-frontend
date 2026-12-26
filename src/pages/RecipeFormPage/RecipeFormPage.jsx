@@ -1,6 +1,7 @@
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import myApi from "../../api/apiHandler";
+import getErrorMessage from "../../api/getErrorMessage";
 import "./RecipeFormPage.css";
 
 const RecipeFormPage = ({ type }) => {
@@ -13,6 +14,8 @@ const RecipeFormPage = ({ type }) => {
   });
   const { recipeId } = useParams();
   const [families, setFamilies] = useState([]);
+
+  const [error, setError] = useState(null);
 
   const navigate = useNavigate();
 
@@ -46,7 +49,8 @@ const RecipeFormPage = ({ type }) => {
     if (type === "update") {
       fetchRecipe();
     }
-  }, []);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [type, recipeId]);
 
   // this handle the change in any form field except from the family one
   const handleChange = (e) => {
@@ -90,13 +94,14 @@ const RecipeFormPage = ({ type }) => {
         navigate(`/recipes/${updateRecipeResponse.data._id}`);
       }
     } catch (error) {
-      console.error("Error whilst creating recipe", error);
+      console.error("Error whilst saving recipe", error);
+      setError(getErrorMessage(error));
     }
   };
 
   return (
     <div className="RecipeFormPage">
-      <h2>{type === "add" ? "Create" : "Update"} a new recipe</h2>
+      <h2>{type === "add" ? "Create a new" : "Update your"} recipe</h2>
       <form onSubmit={handleSubmit}>
         <input
           type="text"
@@ -108,6 +113,7 @@ const RecipeFormPage = ({ type }) => {
         />
         <input
           type="number"
+          min="1"
           id="servings"
           onChange={handleChange}
           value={formState.servings}
@@ -133,7 +139,7 @@ const RecipeFormPage = ({ type }) => {
           required
         />
         <fieldset>
-          <legend>Wanna share you recipe with your family/families?</legend>
+          <legend>Wanna share your recipe with your family/families?</legend>
           {families.map((family) => (
             <label className="family-item" key={family._id}>
               <input
@@ -147,6 +153,7 @@ const RecipeFormPage = ({ type }) => {
             </label>
           ))}
         </fieldset>
+        {error && <p className="form-error">{error}</p>}
         <button type="submit">
           {type === "add" ? "Create" : "Update"} Recipe
         </button>

@@ -1,7 +1,7 @@
 import { useState } from "react";
-import axios from "axios";
 import { useNavigate } from "react-router-dom";
 import myApi from "../../api/apiHandler";
+import getErrorMessage from "../../api/getErrorMessage";
 import "./AuthPages.css";
 
 const SignUpPage = () => {
@@ -10,6 +10,7 @@ const SignUpPage = () => {
     email: "",
     password: "",
   });
+  const [error, setError] = useState(null);
 
   const navigate = useNavigate();
 
@@ -21,11 +22,13 @@ const SignUpPage = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    setError(null);
     try {
-      const response = await myApi.post(`/auth/signup`, formState);
+      await myApi.post(`/auth/signup`, formState);
       navigate("/login");
     } catch (error) {
       console.error("Error signing up", error);
+      setError(getErrorMessage(error));
     }
   };
 
@@ -36,16 +39,17 @@ const SignUpPage = () => {
         <form onSubmit={handleSubmit} className="auth-form">
           <div>
             <label htmlFor="username">Name</label>
-            <input type="text" id="username" onChange={handleChange} />
+            <input type="text" id="username" onChange={handleChange} required />
           </div>
           <div>
             <label htmlFor="email">E-mail</label>
-            <input type="email" id="email" onChange={handleChange} />
+            <input type="email" id="email" onChange={handleChange} required />
           </div>
           <div>
             <label htmlFor="password">Password</label>
-            <input type="password" id="password" onChange={handleChange} />
+            <input type="password" id="password" onChange={handleChange} required />
           </div>
+          {error && <p className="form-error">{error}</p>}
           <button>Sign up</button>
         </form>
       </div>

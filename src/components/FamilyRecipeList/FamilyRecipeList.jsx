@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import myApi from "../../api/apiHandler";
 import OneRecipeCard from "../OneRecipeCard/OneRecipeCard";
 import "./FamilyRecipeList.css";
@@ -17,6 +17,7 @@ const FamilyRecipeList = ({ family }) => {
 
   useEffect(() => {
     fetchFamilyRecipes();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [family]);
 
   if (recipes.length === 0) {

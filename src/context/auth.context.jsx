@@ -1,5 +1,4 @@
 import { createContext, useState, useEffect } from "react";
-import { useNavigate } from "react-router-dom";
 import myApi from "../api/apiHandler";
 
 //  1 : creates the auth Context object
@@ -10,26 +9,18 @@ const AuthProviderWrapper = ({ children }) => {
   const [user, setUser] = useState(null);
   const [isLoggedIn, setIsLoggedIn] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
-  const [authError, setAuthError] = useState(null);
-
-  // adds use navigate to be used in the logOutUser function later on
-  const navigate = useNavigate();
 
   // 3 : functions handling authentication logic
-  //function that stores the token
-  const storeToken = (authToken) => {
-    localStorage.setItem("authToken", authToken);
-  };
-
   //function that authenticates user based on token
   const authenticateUser = async () => {
+    // no token: nobody is logged in, no need to ask the server
+    if (!localStorage.getItem("authToken")) {
+      setIsLoading(false);
+      return;
+    }
     try {
-      // get the stored token from the localStorage
-      const storedToken = localStorage.getItem("authToken");
-      // verify the token with the server
-      const response = await myApi.get("/auth/verify", {
-        headers: { Authorization: `Bearer ${storedToken}` },
-      });
+      // verify the token with the server (the token is added by myApi)
+      const response = await myApi.get("/auth/verify");
       // if the token is valid,
       const user = response.data;
       // update state variables
@@ -57,7 +48,6 @@ const AuthProviderWrapper = ({ children }) => {
     setIsLoggedIn(false);
     setUser(null);
     removeToken();
-    // navigate("/");
   };
 
   return (
@@ -66,10 +56,8 @@ const AuthProviderWrapper = ({ children }) => {
         isLoggedIn,
         isLoading,
         user,
-        storeToken,
         authenticateUser,
         logOutUser,
-        authError,
       }}
     >
       {children}
