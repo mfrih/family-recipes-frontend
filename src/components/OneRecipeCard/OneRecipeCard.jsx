@@ -1,15 +1,19 @@
 import { Link } from "react-router-dom";
 import "./OneRecipeCard.css";
 
+// One line of the table of contents: to be placed in a <ul className="recipe-index">
 function OneRecipeCard({ recipe }) {
   return (
-    <Link to={`/recipes/${recipe._id}`} className="OneRecipeCard">
-      <div>
-        <h4>{recipe.name}</h4>
-        <p>for {recipe.servings} people</p>
-        <p>By {recipe.creatorId?.username ?? "a former member"}</p>
-      </div>
-    </Link>
+    <li>
+      <Link to={`/recipes/${recipe._id}`} className="OneRecipeCard">
+        <span className="recipe-name">{recipe.name}</span>
+        <span className="recipe-dots" aria-hidden="true" />
+        <span className="recipe-servings">for {recipe.servings}</span>
+        <span className="recipe-author">
+          by {recipe.creatorId?.username ?? "a former member"}
+        </span>
+      </Link>
+    </li>
   );
 }
 

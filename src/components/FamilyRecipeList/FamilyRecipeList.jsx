@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
+import { Link } from "react-router-dom";
 import myApi from "../../api/apiHandler";
 import OneRecipeCard from "../OneRecipeCard/OneRecipeCard";
-import "./FamilyRecipeList.css";
 
 const FamilyRecipeList = ({ family }) => {
   const [recipes, setRecipes] = useState([]);
@@ -20,24 +20,27 @@ const FamilyRecipeList = ({ family }) => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [family]);
 
-  if (recipes.length === 0) {
-    return (
-      <p>
-        No recipes found for this family. What a shame! Why don't you add some?
-        😇
-      </p>
-    );
-  }
-
   return (
-    <div className="FamilyRecipeList">
-      <h3>The Family's Recipes</h3>
-      <div className="recipe-card-list">
-        {recipes.map((recipe) => (
-          <OneRecipeCard key={recipe._id} recipe={recipe} />
-        ))}
+    <section className="page-section">
+      <div className="section-header">
+        <h3>The Family's Recipes</h3>
+        <Link className="btn btn-light" to="/recipes/add">
+          Add Recipe
+        </Link>
       </div>
-    </div>
+      {recipes.length === 0 ? (
+        <p>
+          No recipes found for this family. What a shame! Why don't you add
+          some?
+        </p>
+      ) : (
+        <ul className="recipe-index">
+          {recipes.map((recipe) => (
+            <OneRecipeCard key={recipe._id} recipe={recipe} />
+          ))}
+        </ul>
+      )}
+    </section>
   );
 };
 

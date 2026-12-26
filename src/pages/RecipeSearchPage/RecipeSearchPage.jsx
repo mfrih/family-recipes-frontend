@@ -5,9 +5,11 @@ import "./RecipeSearchPage.css";
 
 const RecipeSearch = () => {
   const [searchQuery, setSearchQuery] = useState("");
-  const [recipes, setRecipes] = useState([]);
+  // null until a search is done
+  const [recipes, setRecipes] = useState(null);
 
-  const handleSearch = async () => {
+  const handleSearch = async (e) => {
+    e.preventDefault();
     try {
       const response = await myApi.get("/api/recipes", {
         params: { searchQuery },
@@ -18,35 +20,31 @@ const RecipeSearch = () => {
     }
   };
 
-  const handleKeyDown = (e) => {
-    if (e.key === "Enter") {
-      handleSearch();
-    }
-  };
-
   return (
-    <div className="RecipeSearchPage">
+    <>
       <h2>What would you like to eat?</h2>
-      <p>
+      <p className="search-intro">
         Have an ingredient in mind? The name of a recipe? Our powerful search
         will look into all the recipes you have access to...
       </p>
-      <div className="search-container">
+      <form className="search-container" onSubmit={handleSearch}>
         <input
           type="text"
           placeholder="Search for recipes..."
+          aria-label="Search for recipes"
+          enterKeyHint="search"
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}
-          onKeyDown={handleKeyDown}
         />
-        <button onClick={handleSearch}>Search</button>
-      </div>
-      <div className="search-results">
-        {recipes.map((recipe) => (
+        <button className="btn">Search</button>
+      </form>
+      {recipes?.length === 0 && <p>No recipe found.</p>}
+      <ul className="recipe-index">
+        {recipes?.map((recipe) => (
           <OneRecipeCard key={recipe._id} recipe={recipe} />
         ))}
-      </div>
-    </div>
+      </ul>
+    </>
   );
 };
 

@@ -16,6 +16,7 @@ const RecipeFormPage = ({ type }) => {
   const [families, setFamilies] = useState([]);
 
   const [error, setError] = useState(null);
+  const [isSaving, setIsSaving] = useState(false);
 
   const navigate = useNavigate();
 
@@ -82,6 +83,7 @@ const RecipeFormPage = ({ type }) => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    setIsSaving(true);
     try {
       if (type === "add") {
         const addRecipeResponse = await myApi.post("/api/recipes", formState);
@@ -95,70 +97,85 @@ const RecipeFormPage = ({ type }) => {
       }
     } catch (error) {
       console.error("Error whilst saving recipe", error);
+      setIsSaving(false);
       setError(getErrorMessage(error));
     }
   };
 
   return (
-    <div className="RecipeFormPage">
-      <h2>{type === "add" ? "Create a new" : "Update your"} recipe</h2>
-      <form onSubmit={handleSubmit}>
-        <input
-          type="text"
-          id="name"
-          onChange={handleChange}
-          value={formState.name}
-          placeholder="Recipe name"
-          required
-        />
-        <input
-          type="number"
-          min="1"
-          id="servings"
-          onChange={handleChange}
-          value={formState.servings}
-          placeholder="For how many people?"
-          required
-        />
-        <textarea
-          id="ingredients"
-          onChange={handleChange}
-          value={formState.ingredients}
-          placeholder="List of ingredients"
-          rows="20"
-          cols="100"
-          required
-        />
-        <textarea
-          id="instructions"
-          onChange={handleChange}
-          value={formState.instructions}
-          placeholder="List of instructions"
-          rows="20"
-          cols="100"
-          required
-        />
-        <fieldset>
-          <legend>Wanna share your recipe with your family/families?</legend>
-          {families.map((family) => (
-            <label className="family-item" key={family._id}>
-              <input
-                type="checkbox"
-                id={family._id}
-                value={family._id}
-                checked={formState.familyId.includes(family._id)}
-                onChange={handleToggleFamily}
-              />
-              {family.name}
-            </label>
-          ))}
-        </fieldset>
+    <>
+      <h2 className="page-title">
+        {type === "add" ? "Create a new" : "Update your"} recipe
+      </h2>
+      <form className="RecipeFormPage" onSubmit={handleSubmit}>
+        <div className="field">
+          <label htmlFor="name">Recipe name</label>
+          <input
+            type="text"
+            id="name"
+            onChange={handleChange}
+            value={formState.name}
+            required
+          />
+        </div>
+        <div className="field field-short">
+          <label htmlFor="servings">For how many people?</label>
+          <input
+            type="number"
+            min="1"
+            id="servings"
+            onChange={handleChange}
+            value={formState.servings}
+            required
+          />
+        </div>
+        <div className="field">
+          <label htmlFor="ingredients">
+            Ingredients <small>(one per line)</small>
+          </label>
+          <textarea
+            id="ingredients"
+            onChange={handleChange}
+            value={formState.ingredients}
+            rows="8"
+            required
+          />
+        </div>
+        <div className="field">
+          <label htmlFor="instructions">
+            Instructions <small>(one step per line)</small>
+          </label>
+          <textarea
+            id="instructions"
+            onChange={handleChange}
+            value={formState.instructions}
+            rows="10"
+            required
+          />
+        </div>
+        {families.length > 0 && (
+          <fieldset>
+            <legend>Wanna share your recipe with your family/families?</legend>
+            {families.map((family) => (
+              <label className="family-item" key={family._id}>
+                <input
+                  type="checkbox"
+                  id={family._id}
+                  value={family._id}
+                  checked={formState.familyId.includes(family._id)}
+                  onChange={handleToggleFamily}
+                />
+                {family.name}
+              </label>
+            ))}
+          </fieldset>
+        )}
         {error && <p className="form-error">{error}</p>}
-        <button type="submit">
+        <button className="btn" type="submit" disabled={isSaving}>
           {type === "add" ? "Create" : "Update"} Recipe
         </button>
       </form>
-    </div>
+    </>
   );
 };
 

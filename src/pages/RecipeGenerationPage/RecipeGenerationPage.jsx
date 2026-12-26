@@ -56,87 +56,85 @@ function RecipeGenerationPage() {
   }
 
   return (
-    <div className="RecipeGenerationPage">
-      <div className="recipe-gen-intro">
-        <h2>Let our wonderful Mamette make the perfect recipe for you!</h2>
-        <span className="mamette-emoji">👵🏼 </span>
-        <q className="mamette-quote">
+    <>
+      <h2>Let our wonderful Mamette make the perfect recipe for you!</h2>
+      <div className="mamette-intro">
+        <span aria-hidden="true">👵🏼</span>
+        <p>
           Hi I'm Mamette. So tell me what do you fancy and I'll try and imagine
           the tastiest recipe for you. Well I'm Franco-Moroccan so my recipes
           will probably have a hint of both gastronomies.
-        </q>
+        </p>
       </div>
-      <div className="recipe-generation-wrapper">
-        <div className="recipe-finetuning">
+      <div className="mamette-kitchen">
+        <section>
           <h3>Alors on mange quoi ?</h3>
-          <div className="all-sliders">
-            <Slider
-              label="Sain (...pourtant le gras c'est la vie !)"
-              value={healthyValue}
-              onChange={handleHealthyChange}
-            />
-            <Slider
-              label="Traditionnel (...on est bien d'accord)"
-              value={traditionalValue}
-              onChange={handleTraditionalChange}
-            />
-            <Slider
-              label="Français"
-              value={frenchValue}
-              onChange={handleFrenchChange}
-            />
-            <Slider
-              label="Marocain"
-              value={moroccanValue}
-              onChange={handleMoroccanChange}
-            />
-            <Slider
-              label="Épicé"
-              value={spicyValue}
-              onChange={handleSpicyChange}
-            />
-
-            <Slider
-              label="Végétarien"
-              value={vegetarianValue}
-              onChange={handleVegetarianChange}
-            />
-          </div>
-          <div className="generation-button">
-            <button onClick={handleRecipeGeneration} disabled={isLoading}>
-              Allez, une petite recette pour moi !
-            </button>
-          </div>
-        </div>
-        <div className="recipe-wrapper">
-          {isLoading && <p>Cooking 🥘...</p>}
+          <Slider
+            label="Sain (...pourtant le gras c'est la vie !)"
+            value={healthyValue}
+            onChange={handleHealthyChange}
+          />
+          <Slider
+            label="Traditionnel (...on est bien d'accord)"
+            value={traditionalValue}
+            onChange={handleTraditionalChange}
+          />
+          <Slider
+            label="Français"
+            value={frenchValue}
+            onChange={handleFrenchChange}
+          />
+          <Slider
+            label="Marocain"
+            value={moroccanValue}
+            onChange={handleMoroccanChange}
+          />
+          <Slider
+            label="Épicé"
+            value={spicyValue}
+            onChange={handleSpicyChange}
+          />
+          <Slider
+            label="Végétarien"
+            value={vegetarianValue}
+            onChange={handleVegetarianChange}
+          />
+          <button
+            className="btn"
+            onClick={handleRecipeGeneration}
+            disabled={isLoading}
+          >
+            Allez, une petite recette pour moi !
+          </button>
+        </section>
+        <section className="mamette-recipe" aria-live="polite">
           {error && <p className="form-error">{error}</p>}
-          {recipe ? (
-            <section className="recipe">
+          {isLoading && <p>Mamette est en cuisine...</p>}
+          {!isLoading && !recipe && !error && (
+            <p>Mamette attend... son stylo à la main !</p>
+          )}
+          {!isLoading && recipe && (
+            <>
               <h3>{recipe.name}</h3>
               <p>Pour {recipe.servings} personnes</p>
-              <h4>Ingredients</h4>
+              <h4>Ingrédients</h4>
               <ul>
                 {recipe.ingredients.map((ingredient, index) => (
                   <li key={index}>{ingredient}</li>
                 ))}
               </ul>
-              <h4>Instructions</h4>
+              <h4>Préparation</h4>
               <ol>
                 {recipe.instructions.map((instruction, index) => (
                   <li key={index}>{instruction}</li>
                 ))}
               </ol>
               <p>{recipe.endSentence}</p>
-            </section>
-          ) : (
-            <p className="mamette-waiting">
-              Mamette attend... son stylo à la main!
-            </p>
+            </>
           )}
-        </div>
+        </section>
       </div>
-    </div>
+    </>
   );
 }
 

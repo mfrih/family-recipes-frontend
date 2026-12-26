@@ -1,101 +1,73 @@
-@import url("https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Merriweather:wght@400;700&display=swap");
-
 .HomePage {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  min-height: 100vh;
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) 40px minmax(0, 7fr);
+  min-height: calc(100vh - var(--navbar-height));
+  min-height: calc(100dvh - var(--navbar-height));
 }
 
-.cover-image {
-  position: relative;
-  width: 100%;
-  height: 100vh;
-  overflow: hidden;
-}
-
-.cover-image img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  /* filter: brightness(0.8) contrast(1) blur(3px); */
-  filter: brightness(0.8) contrast(0.6) blur(5px);
-}
-
-.cover-image::before {
+/* a line of tiles between the text and the table */
+.HomePage::before {
   content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
+  grid-area: 1 / 2;
+  background: var(--zellige) center top / 40px, var(--copper);
+}
+
+.HomePage img {
+  grid-area: 1 / 3;
+  display: block;
   width: 100%;
   height: 100%;
-  /* background-color: hsla(31, 55%, 10%, 0.35); */
-  z-index: 0;
+  min-height: 0;
+  object-fit: cover;
+  contain: size;
 }
 
-.homepage-tagline {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  text-align: center;
-  z-index: 1;
-  /* color: white; */
-  width: 100%;
+.home-text {
+  grid-area: 1 / 1;
+  align-self: center;
+  padding: 3rem clamp(1.5rem, 4vw, 4rem);
 }
 
-.homepage-tagline h2 {
-  font-family: "Merriweather", serif;
-  font-size: 3.5rem;
-  margin-bottom: 1rem;
-  /* color: #5a3e36;  */
-  /* color: #eee7e5; */
-  /* color: #ddb892; */
-  color: whitesmoke;
+.home-text h1 {
+  font-size: clamp(2.5rem, 1.5rem + 3.2vw, 4.25rem);
+  line-height: 1.05;
 }
 
-.homepage-tagline h3 {
-  font-family: "Dancing Script", cursive;
-  font-size: 2.5rem;
-  /* margin-bottom: 1rem; */
-  /* color: #5a3e36; */
-  /* color: #ddb892; */
-  color: whitesmoke;
+.home-text p {
+  max-width: 40ch;
+  margin-top: 1rem;
+  font-size: 1.2rem;
 }
 
-.homepage-tagline h4 {
-  font-family: "Merriweather", serif;
-  font-size: 1.1rem;
-  margin-top: 3rem;
-  font-weight: 400;
-  color: #e9dfd5;
+.home-text .home-tagline {
+  margin-top: 1.5rem;
+  font-size: 1.5rem;
+  font-weight: 500;
+  line-height: 1.3;
 }
 
-.homepage-tagline p {
-  font-family: "Merriweather", serif;
-  margin-top: 0.8rem;
-  font-size: 1.1rem;
-  color: #e9dfd5;
+.home-text .btn {
+  margin-top: 1.5rem;
 }
 
-.buttons-wrapper {
-  margin-top: 2rem;
-}
+@media (max-width: 900px) {
+  .HomePage {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: 38vh 32px auto;
+  }
 
-.buttons-wrapper button {
-  background-color: #ddb892; /* A lighter brown color */
-  color: white;
-  border: none;
-  padding: 0.75rem 1.5rem;
-  font-size: 1rem;
-  border-radius: 5px;
-  cursor: pointer;
-  transition: background-color 0.3s ease;
-}
+  .HomePage::before {
+    grid-area: 2 / 1;
+    background-size: 32px;
+  }
 
-.buttons-wrapper button:hover {
-  background-color: #ac6f4e; /* A darker brown color for hover state */
+  .HomePage img {
+    grid-area: 1 / 1;
+  }
+
+  .home-text {
+    grid-area: 3 / 1;
+    align-self: start;
+    padding: 2rem 1.25rem 3rem;
+  }
 }

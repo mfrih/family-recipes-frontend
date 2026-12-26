@@ -2,11 +2,13 @@ import SideBar from "../SideBar/SideBar";
 import { Outlet } from "react-router-dom";
 import "./LayoutWithSidebar.css";
 
-function LayoutWithSidebar() {
+function LayoutWithSidebar({ isMenuOpen, closeMenu }) {
   return (
     <div className="LayoutWithSidebar">
-      <SideBar />
-      <Outlet />
+      <SideBar isOpen={isMenuOpen} onClose={closeMenu} />
+      <main className="page">
+        <Outlet />
+      </main>
     </div>
   );
 }

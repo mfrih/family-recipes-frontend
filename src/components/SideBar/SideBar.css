@@ -1,59 +1,90 @@
 .SideBar {
-  position: fixed; /* Fixed position, so it's always visible on the side */
-  top: var(--navbar-height); /* Aligns right below the navbar */
-  left: 0;
-  width: 250px; /* Sidebar width */
-  height: calc(100vh - var(--navbar-height)); /* Full height minus the navbar */
-  background: #f1eae3; /* Light brown to match the theme */
-  color: #5a3e36; /* Dark brown text color for contrast */
-  box-shadow: 2px 0px 5px rgba(0, 0, 0, 0.1); /* Subtle shadow to the right */
-  overflow-y: auto; /* Allows scrolling if the content is too long */
-  padding: 0; /* Padding inside the sidebar */
-  padding-top: calc(var(--navbar-height) - 1rem);
+  position: sticky;
+  top: var(--navbar-height);
+  align-self: start;
+  height: calc(100vh - var(--navbar-height));
+  height: calc(100dvh - var(--navbar-height));
+  overflow-y: auto;
+  padding: 2rem 0;
+  background: var(--paper);
 }
 
 .SideBar a {
-  color: rgb(90, 62, 54); /* Dark brown text color */
-  text-decoration: none; /* No underlines on links */
-  display: block; /* Each link takes up a full row */
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 44px;
+  padding: 0.4rem 1.5rem;
+  border-left: 5px solid transparent;
+  font-weight: 500;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+  text-decoration: none;
 }
 
-.SideBar a p {
-  padding: 0.75rem 3rem;
+.SideBar a:hover {
+  background: var(--linen);
 }
 
-.SideBar a:hover,
-.SideBar a:focus {
-  /* Add focus for accessibility */
-  background-color: #eae0d5; /* Light color for hover */
-  text-decoration: none; /* No underline on hover */
+.SideBar a:focus-visible {
+  outline-offset: -3px;
 }
 
-.SideBar hr {
-  border: none;
-  height: 1px;
-  background-color: #5a3e36;
-  margin: 0.5rem 0;
+.SideBar a.active {
+  border-left-color: var(--copper);
+  background: var(--linen);
+  font-weight: 700;
 }
 
-/* Adjust the below selectors to match the elements in your sidebar */
-.SideBar h4 {
-  padding: 1rem 1rem; /* Give some space around the h4 text */
-  margin: 0; /* Remove margin */
-  font-size: 1.1rem;
+.SideBar h3 {
+  margin: 2.25rem 1.5rem 0.6rem;
+  padding-left: 5px;
+  font-size: 1.15rem;
 }
 
-.SideBar .family-add-link p {
-  padding: 0.75rem 1rem; /* Consistent padding with other elements */
-  display: block; /* Ensure it's a block level element to fill the width */
+.SideBar p {
+  padding: 0 1.5rem 0.25rem calc(1.5rem + 5px);
 }
 
-/* For when there are no families to list */
-.family-add-link p {
-  text-align: center;
-  border-radius: 4px;
+.SideBar .family-add-link {
+  text-decoration: underline;
+  text-decoration-color: var(--copper);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
 }
 
-.family-add-link p:hover {
-  background-color: #e1d8cc;
+@media (max-width: 900px) {
+  .SideBar {
+    position: fixed;
+    left: 0;
+    z-index: 20;
+    width: min(320px, 86vw);
+    padding: 1.25rem 0;
+    transform: translateX(-100%);
+    /* hidden also removes the closed menu from keyboard navigation */
+    visibility: hidden;
+    transition: transform 0.22s ease-out, visibility 0.22s;
+  }
+
+  .SideBar.is-open {
+    transform: none;
+    visibility: visible;
+  }
+
+  .SideBar a {
+    min-height: 50px;
+  }
+
+  .SideBar-backdrop {
+    position: fixed;
+    inset: var(--navbar-height) 0 0;
+    z-index: 15;
+    background: rgb(90 62 54 / 55%);
+  }
+}
+
+@media (min-width: 901px) {
+  .SideBar-backdrop {
+    display: none;
+  }
 }

@@ -7,19 +7,21 @@ import "./AddFamily.css";
 const AddFamily = () => {
   const [formState, setFormState] = useState({
     name: "",
-    avatar: "",
   });
 
   const [error, setError] = useState(null);
+  const [isSaving, setIsSaving] = useState(false);
 
   const navigate = useNavigate();
   const handleSubmit = async (event) => {
     event.preventDefault();
+    setIsSaving(true);
     try {
       const response = await myApi.post("/api/families", formState);
       navigate(`/my-families/${response.data._id}`);
     } catch (error) {
       console.error("Error creating family", error);
+      setIsSaving(false);
       setError(getErrorMessage(error));
     }
   };
@@ -31,11 +33,11 @@ const AddFamily = () => {
   };
 
   return (
-    <div className="AddFamily">
-      <h2>Create your own family...</h2>
-      <form onSubmit={handleSubmit}>
-        <div>
-          <label htmlFor="name">Name:</label>
+    <>
+      <h2 className="page-title">Create your own family</h2>
+      <form className="AddFamily" onSubmit={handleSubmit}>
+        <div className="field">
+          <label htmlFor="name">Name</label>
           <input
             type="text"
             value={formState.name}
@@ -44,21 +46,12 @@ const AddFamily = () => {
             required
           />
         </div>
-        <div>
-          <label htmlFor="avatar">
-            Add a picture of your family (coming soon)
-          </label>
-          <input
-            type="text"
-            value={formState.avatar}
-            onChange={handleChange}
-            id="avatar"
-          />
-        </div>
         {error && <p className="form-error">{error}</p>}
-        <button>Create family</button>
+        <button className="btn" disabled={isSaving}>
+          Create family
+        </button>
       </form>
-    </div>
+    </>
   );
 };
 

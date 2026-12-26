@@ -39,9 +39,9 @@ const MembersList = ({ family, isAdmin, setFamily }) => {
     return <p>Loading...</p>;
   }
   return (
-    <div className="MembersList">
+    <section className="page-section">
       <h3>Family Members</h3>
-      <div className="members-list">
+      <ul className="members-list">
         {members.map((member) => (
           <OneFamilyMember
             key={member._id}
@@ -50,8 +50,8 @@ const MembersList = ({ family, isAdmin, setFamily }) => {
             handleRemoveMember={handleRemoveMember}
           />
         ))}
-      </div>
-    </div>
+      </ul>
+    </section>
   );
 };
 

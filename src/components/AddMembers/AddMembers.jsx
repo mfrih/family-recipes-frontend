@@ -39,34 +39,42 @@ const AddMembers = ({ family, isAdmin, setFamily }) => {
   }
 
   return (
-    <div className="AddMembers">
-      <h3>
-        Add Members to your family
-        <span> (you see this because you're admin of this family)</span>
-      </h3>
+    <section className="AddMembers page-section">
+      <h3>Add Members to your family</h3>
+      <p>You see this because you're admin of this family.</p>
       <form onSubmit={handleSearch}>
         <input
           type="text"
           value={search}
           onChange={handleChange}
           placeholder="Search by name or email"
+          aria-label="Search by name or email"
         />
-        <button type="submit">Search</button>
+        <button className="btn" type="submit">
+          Search
+        </button>
       </form>
       <ul>
         {searchResults.map((user) => (
           <li key={user._id}>
-            {user.username} ({user.email})
-            <button
-              className="add-member-button"
-              onClick={() => handleAddMember(user._id)}
-            >
-              ⨁
-            </button>
+            <span>
+              <strong>{user.username}</strong> {user.email}
+            </span>
+            {family.members.includes(user._id) ? (
+              <span>Member</span>
+            ) : (
+              <button
+                className="add-member-button btn-text"
+                onClick={() => handleAddMember(user._id)}
+                aria-label={`Add ${user.username} to the family`}
+              >
+                Add
+              </button>
+            )}
           </li>
         ))}
       </ul>
-    </div>
+    </section>
   );
 };
 

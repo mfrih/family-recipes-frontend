@@ -61,7 +61,7 @@ function OneRecipePage() {
 
   function formatListItems(text) {
     return text.split("\n").map(
-      (item, index) => item && <li key={index}>{item}</li> // This checks if the item is not empty
+      (item, index) => item.trim() && <li key={index}>{item}</li> // This checks if the item is not empty
     );
   }
 
@@ -74,42 +74,41 @@ function OneRecipePage() {
   }
 
   return (
-    <div className="OneRecipePage">
-      <div className="recipe-header">
+    <article className="OneRecipePage">
+      <header>
         <h2>{recipe.name}</h2>
-        <div className="recipe-buttons">
-          {user && user._id === recipe.creatorId?._id && (
-            <button onClick={handleDelete}>Delete Recipe</button>
-          )}
-          {user && user._id === recipe.creatorId?._id && (
-            <Link to={`/recipes/update/${recipeId}`}>
-              <button>Update Recipe</button>
+        <p>
+          For {recipe.servings} people, by{" "}
+          {recipe.creatorId?.username ?? "a former member"}
+        </p>
+        {user && user._id === recipe.creatorId?._id && (
+          <div className="recipe-buttons">
+            <Link className="btn btn-light" to={`/recipes/update/${recipeId}`}>
+              Update Recipe
             </Link>
-          )}
-        </div>
-      </div>
-      <p>Servings: for {recipe.servings} people</p>
-      <div>
-        <h4>Ingredients</h4>
-        <ul>{formatListItems(recipe.ingredients)}</ul>
-      </div>
-      <div>
-        <h4>Instructions</h4>
-        <ul>{formatListItems(recipe.instructions)}</ul>
-      </div>
-      <div>
-        <h4>Families shared with</h4>
-        {familyNames.length > 0 ? (
-          <ul>
-            {familyNames.map((name, index) => (
-              <li key={index}>{name}</li>
-            ))}
-          </ul>
-        ) : (
-          <p>This recipe has not been shared with any family, yet.</p>
+            <button className="btn-text" onClick={handleDelete}>
+              Delete Recipe
+            </button>
+          </div>
         )}
-      </div>
-    </div>
+      </header>
+      <section className="recipe-ingredients">
+        <h3>Ingredients</h3>
+        <ul>{formatListItems(recipe.ingredients)}</ul>
+      </section>
+      <section className="recipe-steps">
+        <h3>Instructions</h3>
+        <ol>{formatListItems(recipe.instructions)}</ol>
+      </section>
+      <footer>
+        <h3>Families shared with</h3>
+        <p>
+          {familyNames.length > 0
+            ? familyNames.join(", ")
+            : "This recipe has not been shared with any family, yet."}
+        </p>
+      </footer>
+    </article>
   );
 }
 

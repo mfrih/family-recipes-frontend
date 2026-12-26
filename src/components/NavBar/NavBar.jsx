@@ -3,34 +3,41 @@ import { AuthContext } from "../../context/auth.context";
 import { Link } from "react-router-dom";
 import "./NavBar.css";
 
-const NavBar = () => {
-  const { logOutUser, isLoggedIn, user } = useContext(AuthContext);
+const NavBar = ({ hasMenu, isMenuOpen, onToggleMenu }) => {
+  const { logOutUser, isLoggedIn, isLoading, user } = useContext(AuthContext);
   return (
-    <header>
-      <nav className="NavBar">
-        <img
-          className="nav-logo"
-          src="/cassoles_tajine_logo.png"
-          alt="cassoles et tajines logo"
-        />
-        <div className="username-authbuttons">
+    <header className="NavBar">
+      {isLoggedIn && hasMenu && (
+        <button
+          className="menu-button"
+          onClick={onToggleMenu}
+          aria-expanded={isMenuOpen}
+          aria-controls="side-menu"
+          aria-label={isMenuOpen ? "Close the menu" : "Open the menu"}
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d={isMenuOpen ? "M5 5l14 14M19 5L5 19" : "M3 6h18M3 12h18M3 18h18"} />
+          </svg>
+        </button>
+      )}
+      <Link className="nav-logo" to={isLoggedIn ? "/welcome" : "/"}>
+        <img src="/cassoles_tajine_logo.png" alt="Cassoles & Tajines, home" />
+      </Link>
+      {!isLoading && (
+        <nav className="nav-links" aria-label="Account">
           {!isLoggedIn ? (
             <>
-              <Link to="/signup">
-                <button>Signup</button>
-              </Link>
-              <Link to="/login">
-                <button>Login</button>
-              </Link>
+              <Link to="/signup">Signup</Link>
+              <Link to="/login">Login</Link>
             </>
           ) : (
             <>
-              <p>{user.username}</p>
+              <span className="nav-username">{user.username}</span>
               <button onClick={logOutUser}>Logout</button>
             </>
           )}
-        </div>
-      </nav>
+        </nav>
+      )}
     </header>
   );
 };

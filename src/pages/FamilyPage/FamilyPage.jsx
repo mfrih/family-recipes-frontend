@@ -6,7 +6,6 @@ import MembersList from "../../components/MembersList/MembersList";
 import FamilyRecipeList from "../../components/FamilyRecipeList/FamilyRecipeList";
 import myApi from "../../api/apiHandler";
 import getErrorMessage from "../../api/getErrorMessage";
-import "./FamilyPage.css";
 
 const FamilyPage = () => {
   const [family, setFamily] = useState(null);
@@ -46,12 +45,12 @@ const FamilyPage = () => {
   }
 
   return (
-    <div className="FamilyPage">
-      <h2>Welcome to "{family.name}"</h2>
+    <>
+      <h2 className="page-title">{family.name}</h2>
       <FamilyRecipeList family={family} />
-      <AddMembers family={family} isAdmin={isAdmin} setFamily={setFamily} />
       <MembersList family={family} isAdmin={isAdmin} setFamily={setFamily} />
-    </div>
+      <AddMembers family={family} isAdmin={isAdmin} setFamily={setFamily} />
+    </>
   );
 };
 

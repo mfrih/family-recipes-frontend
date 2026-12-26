@@ -2,7 +2,6 @@ import { useContext, useState, useEffect } from "react";
 import { AuthContext } from "../../context/auth.context";
 import { Link } from "react-router-dom";
 import myApi from "../../api/apiHandler";
-import "./UserMainPage.css";
 import OneFamilyCard from "../../components/OneFamilyCard/OneFamilyCard";
 import OneRecipeCard from "../../components/OneRecipeCard/OneRecipeCard";
 
@@ -39,57 +38,46 @@ const UserMainPage = () => {
   }
 
   return (
-    <div className="UserMainPage">
-      <div className="welcome-user">
-        <h2>
-          <img src="/cooking-pot.png" />
-          {"  "}Welcome {user.username}
-        </h2>
-      </div>
-      <div className="my-families-wrapper">
+    <>
+      <h2 className="page-title">Welcome {user.username}</h2>
+      <section className="page-section">
         <div className="section-header">
           <h3>Your family Recipe Books</h3>
-          <button className="add-button">
-            <Link to={`/my-families/add`}> ⊕ Add Family</Link>
-          </button>
+          <Link className="btn btn-light" to="/my-families/add">
+            Add Family
+          </Link>
         </div>
-        <div className="section-content">
-          {families.length === 0 ? (
-            <p>You don't belong to any family. Consider creating your own.</p>
-          ) : (
-            families.map((family) => (
+        {families.length === 0 ? (
+          <p>You don't belong to any family. Consider creating your own.</p>
+        ) : (
+          <div className="family-shelf">
+            {families.map((family) => (
               <OneFamilyCard key={family._id} family={family} />
-            ))
-          )}
-        </div>
-      </div>
-      <div className="my-recipes-wrapper">
+            ))}
+          </div>
+        )}
+      </section>
+      <section className="page-section">
         <div className="section-header">
           <h3>Your added recipes</h3>
-          <button className="add-button">
-            <Link to={`/recipes/add`}> ⊕ Add Recipe</Link>
-          </button>
+          <Link className="btn btn-light" to="/recipes/add">
+            Add Recipe
+          </Link>
         </div>
-        <div className="section-content">
-          {recipes.length === 0 ? (
-            <p>
-              You haven't created any recipes yet. Why don't you add one and
-              share it with your family?
-            </p>
-          ) : (
-            recipes.map((recipe) => (
+        {recipes.length === 0 ? (
+          <p>
+            You haven't created any recipes yet. Why don't you add one and share
+            it with your family?
+          </p>
+        ) : (
+          <ul className="recipe-index">
+            {recipes.map((recipe) => (
               <OneRecipeCard key={recipe._id} recipe={recipe} />
-            ))
-          )}
-        </div>
-      </div>
-      {/* <div>
-        <h2>Signature recipes from your families</h2>
-      </div>
-      <div>
-        <h2>Recently added recipes</h2>
-      </div> */}
-    </div>
+            ))}
+          </ul>
+        )}
+      </section>
+    </>
   );
 };
 

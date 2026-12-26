@@ -1,9 +1,9 @@
 import { useState, useEffect } from "react";
-import { Link, useLocation } from "react-router-dom";
+import { NavLink, useLocation } from "react-router-dom";
 import "./SideBar.css";
 import myApi from "../../api/apiHandler";
 
-function SideBar() {
+function SideBar({ isOpen, onClose }) {
   const [families, setFamilies] = useState([]);
 
   const { pathname } = useLocation();
@@ -22,56 +22,51 @@ function SideBar() {
     // refreshed on navigation so that a new family shows up right away
   }, [pathname]);
 
-  return (
-    <div className="SideBar">
-      <aside>
-        <Link to={"/welcome"}>
-          <h4>
-            <img src="/iconmonstr-home-1-16.png" /> Home
-          </h4>
-        </Link>
-        <Link to={"/recipes/search"}>
-          <h4>
-            <img src="/iconmonstr-magnifier-3-16.png" /> Search for recipes
-          </h4>
-        </Link>
-        <hr />
-        <div>
-          <h4>
-            <img src="/iconmonstr-book-28-16.png" /> Your Family Recipe Books
-          </h4>
-          {families.length > 0 ? (
-            families.map((family) => (
-              <Link to={`/my-families/${family._id}`} key={family._id}>
-                <p>{family.name}</p>
-              </Link>
-            ))
-          ) : (
-            <div>
-              <p>You're not part of any family yet</p>
-              <Link className="family-add-link" to="/my-families/add">
-                <p> ＋ Create your own family</p>
-              </Link>
-            </div>
-          )}
-        </div>
+  // while the menu covers the page (small screens): Escape closes it, the page doesn't scroll
+  useEffect(() => {
+    if (!isOpen) return;
+    const handleKeyDown = (e) => e.key === "Escape" && onClose();
+    document.addEventListener("keydown", handleKeyDown);
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.removeEventListener("keydown", handleKeyDown);
+      document.body.style.overflow = "";
+    };
+  }, [isOpen, onClose]);
 
-        <hr />
-        <Link to={"/recipes/generated-by-MametteAI"}>
-          <h4>
-            <img src="/iconmonstr-magic-1-16.png" /> Need Inspiration, let
-            Mamette<sup>AI</sup> help you!
-          </h4>
-        </Link>
-        <hr />
-        <Link to={"/my-recipes"}>
-          <h4>
-            {" "}
-            <img src="/iconmonstr-cook-1-16.png" /> My Recipes
-          </h4>
-        </Link>
-      </aside>
-    </div>
+  return (
+    <>
+      {isOpen && <div className="SideBar-backdrop" onClick={onClose} />}
+      <nav
+        id="side-menu"
+        className={isOpen ? "SideBar is-open" : "SideBar"}
+        aria-label="Main menu"
+      >
+        <NavLink to="/welcome">
+          <img src="/iconmonstr-home-1-16.png" alt="" /> Home
+        </NavLink>
+        <NavLink to="/recipes/search">
+          <img src="/iconmonstr-magnifier-3-16.png" alt="" /> Search for recipes
+        </NavLink>
+        <NavLink to="/my-recipes">
+          <img src="/iconmonstr-cook-1-16.png" alt="" /> My Recipes
+        </NavLink>
+        <NavLink to="/recipes/generated-by-MametteAI">
+          <img src="/iconmonstr-magic-1-16.png" alt="" /> Ask Mamette
+        </NavLink>
+
+        <h3>Your Family Recipe Books</h3>
+        {families.length === 0 && <p>You're not part of any family yet.</p>}
+        {families.map((family) => (
+          <NavLink to={`/my-families/${family._id}`} key={family._id}>
+            {family.name}
+          </NavLink>
+        ))}
+        <NavLink className="family-add-link" to="/my-families/add">
+          Create a family
+        </NavLink>
+      </nav>
+    </>
   );
 }
 

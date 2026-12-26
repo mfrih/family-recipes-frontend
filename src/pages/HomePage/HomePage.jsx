@@ -1,27 +1,37 @@
+import { useContext } from "react";
 import { Link } from "react-router-dom";
+import { AuthContext } from "../../context/auth.context";
 import "./HomePage.css";
 
 function HomePage() {
+  const { isLoggedIn } = useContext(AuthContext);
   return (
-    <div className="HomePage">
-      <div className="cover-image">
-        <img src="/pexels-askar-abayev-5638732.jpg" alt="" />
-        <div className="homepage-tagline">
-          <h2>Welcome to Cassoles & Tajines</h2>
-          <h3>A place where every flavor tells a story.</h3>
-          <h4>
-            Store and share your family's most guarded secret: Your family
-            recipes!
-          </h4>
-          <p>New to our community? Let's get started!</p>
-          <div className="buttons-wrapper">
-            <Link to={"/signup"}>
-              <button>Join Now</button>
+    <main className="HomePage">
+      <div className="home-text">
+        <h1>Welcome to Cassoles & Tajines</h1>
+        <p className="home-tagline">A place where every flavor tells a story.</p>
+        <p>
+          Store and share your family's most guarded secret: Your family
+          recipes!
+        </p>
+        {isLoggedIn ? (
+          <Link className="btn" to="/welcome">
+            Open my recipe books
+          </Link>
+        ) : (
+          <>
+            <p>New to our community? Let's get started!</p>
+            <Link className="btn" to="/signup">
+              Join Now
             </Link>
-          </div>
-        </div>
+          </>
+        )}
       </div>
-    </div>
+      <img
+        src="/table-familiale.jpg"
+        alt="A family sharing a meal around a large table"
+      />
+    </main>
   );
 }
 

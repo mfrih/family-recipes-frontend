@@ -1,22 +1,21 @@
+import { useId } from "react";
 import "./Slider.css";
 
 function Slider({ label, value, onChange }) {
+  const id = useId();
   return (
-    <div className="one-slider">
-      <label htmlFor={label}>{label}</label>
-      <div>
-        <input
-          className="slider-input"
-          type="range"
-          id={label}
-          name={label}
-          min="0"
-          max="10"
-          value={value}
-          step="1"
-          onChange={onChange}
-        />
-      </div>
+    <div className="Slider">
+      <label htmlFor={id}>{label}</label>
+      <output htmlFor={id}>{value}</output>
+      <input
+        type="range"
+        id={id}
+        min="0"
+        max="10"
+        step="1"
+        value={value}
+        onChange={onChange}
+      />
     </div>
   );
 }

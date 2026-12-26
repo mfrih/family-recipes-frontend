@@ -1,10 +1,22 @@
 .LayoutWithSidebar {
-  display: flex;
+  display: grid;
+  grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
 }
 
-/* Apply a left margin to the main content area (Outlet) */
-.LayoutWithSidebar > .outlet {
-  margin-left: 250px; /* This should match the width of your sidebar */
-  width: calc(100% - 250px); /* Adjust the width of the main content */
-  padding: 1rem; /* Optional: Add padding for spacing */
+/* every page shares these margins: no page sets its own */
+.page {
+  width: 100%;
+  max-width: 1080px;
+  padding: 3rem clamp(1.5rem, 5vw, 4.5rem) 4rem;
+}
+
+@media (max-width: 900px) {
+  .LayoutWithSidebar {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .page {
+    margin: 0 auto;
+    padding: 1.75rem 1.25rem 3rem;
+  }
 }

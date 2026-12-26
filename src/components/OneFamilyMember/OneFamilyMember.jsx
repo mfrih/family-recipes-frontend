@@ -2,12 +2,18 @@ import "./OneFamilyMember.css";
 
 function OneFamilyMember({ member, canBeRemoved, handleRemoveMember }) {
   return (
-    <div className="OneFamilyMember">
-      <p>{member.username}</p>
+    <li className="OneFamilyMember">
+      <span>{member.username}</span>
       {canBeRemoved && (
-        <button onClick={() => handleRemoveMember(member._id)}>Delete</button>
+        <button
+          className="btn-text"
+          onClick={() => handleRemoveMember(member._id)}
+          aria-label={`Delete ${member.username} from the family`}
+        >
+          Delete
+        </button>
       )}
-    </div>
+    </li>
   );
 }
 
